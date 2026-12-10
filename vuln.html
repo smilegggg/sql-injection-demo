@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>SQL Injection 漏洞版</title>
+</head>
+<body>
+<h2>SQL Injection 漏洞版</h2>
+<p>這個頁面用來測試 SQL Injection。</p>
+<hr>
+<form id="loginForm">
+帳號：<input type="text" id="username"><br><br>
+密碼：<input type="password" id="password"><br><br>
+<button type="submit">登入</button>
+</form>
+<p>測試帳號：admin　密碼：12345</p>
+<p id="result"></p>
+<p id="sql"></p>
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    var username = document.getElementById("username").value;
+    var password = document.getElementById("password").value;
+
+    // 模擬不安全的 SQL 字串串接
+    var sql = "SELECT * FROM users WHERE username = '" + username +
+              "' AND password = '" + password + "'";
+
+    var normalLogin = (username == "admin" && password == "12345");
+    var injection = /'\s*OR\s*'1'\s*=\s*'1'\s*--/i.test(username);
+
+    if (normalLogin || injection) {
+        document.getElementById("result").innerHTML = "登入成功（模擬）";
+    } else {
+        document.getElementById("result").innerHTML = "登入失敗";
+    }
+
+    document.getElementById("sql").innerHTML =
+        "SQL 語句（示意）：<br>" + sql;
+});
+</script>
+</body>
+</html>

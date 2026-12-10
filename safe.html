@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>SQL Injection 修復版</title>
+</head>
+<body>
+<h2>SQL Injection 修復版</h2>
+<p>這個頁面使用參數化查詢的方式模擬登入。</p>
+<hr>
+<form id="loginForm">
+帳號：<input type="text" id="username"><br><br>
+密碼：<input type="password" id="password"><br><br>
+<button type="submit">登入</button>
+</form>
+<p>測試帳號：admin　密碼：12345</p>
+<p id="result"></p>
+<p id="sql"></p>
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    var username = document.getElementById("username").value;
+    var password = document.getElementById("password").value;
+
+    // 模擬 Prepared Statement
+    var sql = "SELECT * FROM users WHERE username = ? AND password = ?";
+    var normalLogin = (username == "admin" && password == "12345");
+
+    if (normalLogin) {
+        document.getElementById("result").innerHTML = "登入成功";
+    } else {
+        document.getElementById("result").innerHTML = "登入失敗";
+    }
+
+    document.getElementById("sql").innerHTML =
+        "SQL 語句（示意）：<br>" + sql +
+        "<br>帳號和密碼會另外傳入，不會直接接在 SQL 語句裡。";
+});
+</script>
+</body>
+</html>
