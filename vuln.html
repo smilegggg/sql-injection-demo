@@ -23,12 +23,15 @@ document.getElementById("loginForm").addEventListener("submit", function(e) {
     var username = document.getElementById("username").value;
     var password = document.getElementById("password").value;
 
-    // 模擬不安全的 SQL 字串串接
+    // 教學展示：模擬不安全的 SQL 字串串接
     var sql = "SELECT * FROM users WHERE username = '" + username +
               "' AND password = '" + password + "'";
 
     var normalLogin = (username == "admin" && password == "12345");
-    var injection = /'\s*OR\s*'1'\s*=\s*'1'\s*--/i.test(username);
+
+    // 可辨識：' OR 1=1--
+    // 也接受：' OR '1'='1' --、大小寫及不同空格
+    var injection = /'\s*OR\s+(?:'\s*)?1\s*=\s*(?:'\s*)?1\s*(?:--|#)/i.test(username);
 
     if (normalLogin || injection) {
         document.getElementById("result").innerHTML = "登入成功（模擬）";
